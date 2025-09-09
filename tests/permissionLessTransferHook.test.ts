@@ -114,6 +114,8 @@ describe("Permissionless transfer hook", () => {
       poolCreatorAuthority: PublicKey.default,
       activationType: 0,
       collectFeeMode: 0,
+      minSqrtPriceIndex: new BN(0),
+      maxSqrtPriceIndex: new BN(0),
     };
 
     config = await createConfigIx(

@@ -1,5 +1,10 @@
 import { ProgramTestContext } from "solana-bankrun";
-import { convertToByteArray, generateKpAndFund, randomID, startTest } from "./bankrun-utils/common";
+import {
+  convertToByteArray,
+  generateKpAndFund,
+  randomID,
+  startTest,
+} from "./bankrun-utils/common";
 import { Keypair, PublicKey } from "@solana/web3.js";
 import {
   BASIS_POINT_MAX,
@@ -41,8 +46,10 @@ describe("Admin function: Create config", () => {
       poolCreatorAuthority: PublicKey.default,
       activationType: 0,
       collectFeeMode: 0,
+      minSqrtPriceIndex: new BN(0),
+      maxSqrtPriceIndex: new BN(0),
     };
-    index = new BN(randomID())
+    index = new BN(randomID());
   });
 
   it("Admin create config", async () => {
@@ -96,8 +103,15 @@ describe("Admin function: Create config", () => {
       poolCreatorAuthority: PublicKey.default,
       activationType: 0,
       collectFeeMode: 0,
+      minSqrtPriceIndex: new BN(0),
+      maxSqrtPriceIndex: new BN(0),
     };
 
-    await createConfigIx(context.banksClient, admin, new BN(Math.floor(Math.random() * 1000)), createConfigParams);
+    await createConfigIx(
+      context.banksClient,
+      admin,
+      new BN(Math.floor(Math.random() * 1000)),
+      createConfigParams
+    );
   });
 });

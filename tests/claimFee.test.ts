@@ -121,6 +121,8 @@ describe("Claim fee", () => {
         poolCreatorAuthority: partner.publicKey,
         activationType: 0,
         collectFeeMode: 0,
+        minSqrtPriceIndex: new BN(0),
+        maxSqrtPriceIndex: new BN(0),
       };
 
       config = await createConfigIx(
@@ -309,6 +311,8 @@ describe("Claim fee", () => {
         poolCreatorAuthority: partner.publicKey,
         activationType: 0,
         collectFeeMode: 0,
+        minSqrtPriceIndex: new BN(0),
+        maxSqrtPriceIndex: new BN(0),
       };
 
       config = await createConfigIx(

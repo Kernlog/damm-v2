@@ -1,5 +1,10 @@
 import { ProgramTestContext } from "solana-bankrun";
-import { convertToByteArray, generateKpAndFund, randomID, startTest } from "./bankrun-utils/common";
+import {
+  convertToByteArray,
+  generateKpAndFund,
+  randomID,
+  startTest,
+} from "./bankrun-utils/common";
 import { Keypair, PublicKey } from "@solana/web3.js";
 import {
   addLiquidity,
@@ -107,6 +112,8 @@ describe("Remove liquidity", () => {
         poolCreatorAuthority: PublicKey.default,
         activationType: 0,
         collectFeeMode: 0,
+        minSqrtPriceIndex: new BN(0),
+        maxSqrtPriceIndex: new BN(0),
       };
 
       config = await createConfigIx(
@@ -274,6 +281,8 @@ describe("Remove liquidity", () => {
         poolCreatorAuthority: PublicKey.default,
         activationType: 0,
         collectFeeMode: 0,
+        minSqrtPriceIndex: new BN(0),
+        maxSqrtPriceIndex: new BN(0),
       };
 
       config = await createConfigIx(
